@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vinthra — Turn Vision Into Opportunity</title>
 <meta name="description" content="Vinthra is a student innovation and career platform connecting colleges and students through internships, guided projects, competitions and mentorship.">
+<link rel="canonical" href="https://vinthra.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vinthra">
+<meta property="og:title" content="Vinthra — Turn Vision Into Opportunity">
+<meta property="og:description" content="A student innovation and career platform connecting colleges and students through internships, guided projects, competitions and mentorship.">
+<meta property="og:url" content="https://vinthra.in/">
+<meta property="og:image" content="https://vinthra.in/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vinthra — Turn Vision Into Opportunity">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0A0F1C">
@@ -89,9 +100,6 @@
 
     </div>
 
-    <!-- 3D rotating model canvas removed as requested. To revert, uncomment the canvas line below:
-    <canvas id="hero-3d" class="hero-3d" aria-hidden="true"></canvas>
-    -->
     <div class="hero-visual">
       <div class="deck" id="deck" role="group" aria-label="Student pathway cards">
         <article class="deck-card tone-blue" role="button" tabindex="0" aria-label="Internship pathway card. Press Enter to move it through the deck.">
@@ -281,7 +289,7 @@
       <p>Connect with industry professionals through interactive sessions, guest lectures, and expert insights. Gain practical knowledge, understand industry trends, and learn directly from those shaping the future.</p>
     </header>
   </div>
-  <div class="marquee">
+  <div class="marquee" role="group" aria-label="Session speakers" tabindex="0"><!-- focusable so keyboard and touch users can pause it -->
     <div class="marquee-track">
       <ul class="marquee-group" aria-label="Who speaks at Vinthra sessions">
         <li class="speaker tone-blue">Engineering Leaders</li>
@@ -320,8 +328,6 @@
       <li class="event tone-green reveal"><span class="event-icon" aria-hidden="true"><svg><use href="#i-easel"/></svg></span>Project Expos</li>
       <li class="event tone-violet reveal"><span class="event-icon" aria-hidden="true"><svg><use href="#i-question"/></svg></span>Tech Quizzes</li>
     </ul>
-    <!-- Career Prep removed as requested. To revert, add these two items back as events:
-         Resume Workshops, Aptitude Contests -->
   </div>
 </section>
 
@@ -332,9 +338,9 @@
       <p>Whether you're a student building your first real project, or a college planning next semester's calendar — Vinthra is where you start.</p>
       <div class="cta-actions">
         <a href="register.html" class="btn btn-light btn-lg">Join as a Student <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#top" class="btn btn-ghost-light btn-lg">Partner as a College</a>
+        <a href="https://wa.me/919100652703?text=Hi%20Vinthra%2C%20we%27d%20like%20to%20partner%20as%20a%20college." class="btn btn-ghost-light btn-lg">Partner as a College</a>
       </div>
-      <p class="cta-contact">Questions? Contact us at <a href="tel:+919100652703">+91 91006 52703</a></p>
+      <p class="cta-contact">Questions? Call <a href="tel:+919100652703">+91 91006 52703</a> or <a href="https://wa.me/919100652703">chat on WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -371,6 +377,7 @@
           <p class="foot-title">Contact us</p>
           <ul>
             <li><a href="tel:+919100652703">+91 91006 52703</a></li>
+            <li><a href="https://wa.me/919100652703">WhatsApp</a></li>
             <li><a href="mailto:contact@vinthra.in">contact@vinthra.in</a></li>
           </ul>
         </div>
@@ -395,9 +402,6 @@
   </div>
 </footer>
 
-<!-- 3D model scripts removed as requested. To revert: download three.js r128 (three.min.js) into js/,
-     then add <script src="js/three.min.js"></script> and <script src="js/hero-3d.js"></script> here.
-     Self-host it — loading it from a CDN would send visitors' IP addresses to that CDN (and the CSP blocks it). -->
 <script src="js/main.js"></script>
 </body>
 </html>

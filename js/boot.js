@@ -21,13 +21,7 @@
 
   // Theme: the visitor's saved choice (kept only in their own browser), else the device setting.
   var theme;
-  try {
-    theme = localStorage.getItem('vinthra-theme');
-    if (!theme) {
-      var legacy = localStorage.getItem('vinthra-palette'); /* older saved choice */
-      if (legacy) theme = legacy === 'career' ? 'light' : 'dark';
-    }
-  } catch (e) {}
+  try { theme = localStorage.getItem('vinthra-theme'); } catch (e) {}
   if (theme !== 'light' && theme !== 'dark') {
     theme = w.matchMedia && w.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }

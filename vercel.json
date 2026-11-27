@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.vinthra.in" }], "destination": "https://vinthra.in/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "vinthra.vercel.app" }], "destination": "https://vinthra.in/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

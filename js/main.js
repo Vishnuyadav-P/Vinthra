@@ -54,7 +54,6 @@
   function applyTheme(theme, save){
     theme = theme === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
-    root.setAttribute('data-palette', theme === 'dark' ? 'builder' : 'career');
     if(themeBtn){
       themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -63,13 +62,10 @@
     if(themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0A0F1C' : '#F8FAFC');
     if(save){
       userChoseTheme = true;
-      try{
-        localStorage.setItem(THEME_KEY, theme);
-        localStorage.setItem('vinthra-palette', theme === 'dark' ? 'builder' : 'career');
-      }catch(e){}
+      try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
     }
   }
-  applyTheme(root.getAttribute('data-theme') || (root.getAttribute('data-palette') === 'career' ? 'light' : 'dark'), false);
+  applyTheme(root.getAttribute('data-theme'), false); // boot.js always sets it before this runs
   if(themeBtn){
     themeBtn.addEventListener('click', function(){
       applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);

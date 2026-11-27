@@ -697,6 +697,10 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
   animation:marquee var(--marquee-dur, 36s) linear infinite;
   will-change:transform;
 }
+/* WCAG 2.2.2: hovering, focusing or tapping the strip pauses it */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track{animation-play-state:paused;}
+.marquee:focus-visible{outline-offset:-3px;} /* the edge mask hides anything drawn outside the box */
 .marquee-group{display:flex; gap:12px;}
 .speaker{
   display:inline-flex; align-items:center; gap:10px; white-space:nowrap;
@@ -791,13 +795,36 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 .reveal.is-revealed{animation:reveal .6s var(--ease) calc(var(--i, 0) * 70ms) backwards;}
 @keyframes reveal{from{opacity:0; translate:0 18px;}}
 
-/* ---------- Register page: only the Tally form, filling the window and scrolling inside its frame ---------- */
-.register-body{padding-top:0; min-height:0;}  /* no nav on this page; min-height:0 so 100vh can't outgrow the 100dvh frame on phones */
+/* ---------- Register page: a slim bar, then the Tally form filling the rest of the window ---------- */
+.register-body{
+  padding-top:0; min-height:0; /* no nav on this page; min-height:0 so 100vh can't outgrow the 100dvh layout on phones */
+  height:100vh; height:100dvh; display:flex; flex-direction:column;
+}
+.register-bar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:16px;
+  padding:env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+  background:var(--surface); border-bottom:1px solid var(--border);
+  font-size:.875rem; color:var(--text-muted);
+}
+.register-bar p{margin:0; white-space:nowrap;}
+@media (max-width:600px){ .register-hint, .register-num{display:none;} } /* one row on phones */
+.register-bar a{display:inline-flex; align-items:center; min-height:44px; color:var(--primary-text); font-weight:600; text-decoration:none;}
+.register-bar a:hover{text-decoration:underline;}
+.register-body main{flex:1; min-height:0;}
 .register-frame{
-  display:block; width:100%; border:0;
-  height:100vh; height:100dvh;
+  display:block; width:100%; height:100%; border:0;
   background:#F8FAFC; /* the form's own background (tally/build_form.py), so nothing flashes while it loads */
 }
+
+/* ---------- 404 page ---------- */
+.notfound-body{padding-top:0;}
+.notfound{
+  min-height:100vh; min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:16px;
+  padding:24px var(--gutter); text-align:center;
+}
+.notfound h1{font-size:clamp(2rem, 1.4rem + 2.5vw, 3rem);}
+.notfound p{margin:0; color:var(--text-muted);}
+.notfound .eyebrow{margin-bottom:0;}
 
 /* ---------- Legal pages ---------- */
 .legal-page{padding:clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 100px);}
