@@ -791,6 +791,14 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 .reveal.is-revealed{animation:reveal .6s var(--ease) calc(var(--i, 0) * 70ms) backwards;}
 @keyframes reveal{from{opacity:0; translate:0 18px;}}
 
+/* ---------- Register page: only the Tally form, filling the window and scrolling inside its frame ---------- */
+.register-body{padding-top:0; min-height:0;}  /* no nav on this page; min-height:0 so 100vh can't outgrow the 100dvh frame on phones */
+.register-frame{
+  display:block; width:100%; border:0;
+  height:100vh; height:100dvh;
+  background:#F8FAFC; /* the form's own background (tally/build_form.py), so nothing flashes while it loads */
+}
+
 /* ---------- Legal pages ---------- */
 .legal-page{padding:clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 100px);}
 .legal-card{
