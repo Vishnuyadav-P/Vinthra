@@ -201,14 +201,6 @@ img,svg,video{max-width:100%;}
 @media (min-width:1440px){ .section-head{max-width:1040px;} }
 .section-head h2{font-size:clamp(2rem, 1.35rem + 2.6vw, 3.25rem); line-height:1.06; letter-spacing:-0.035em;}
 .section-head p:not(.eyebrow){margin-top:16px; max-width:85ch; color:var(--text-muted); font-size:clamp(1.02rem, .98rem + .25vw, 1.15rem);}
-#students-colleges .section-head{max-width:100%;}
-#students-colleges .section-head p:not(.eyebrow){
-  max-width:100%; white-space:nowrap;
-  font-size:clamp(0.85rem, 0.65rem + 0.42vw, 1.15rem);
-}
-@media (max-width:960px){
-  #students-colleges .section-head p:not(.eyebrow){white-space:normal;}
-}
 .subhead{font-size:clamp(1.25rem, 1.1rem + .6vw, 1.5rem); letter-spacing:-0.02em; margin-bottom:24px;}
 .label{font-family:var(--font-display); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary-text);}
 
@@ -302,11 +294,9 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 
 .brand{display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--text); text-decoration:none; flex:none;}
 .brand-mark{
-  width:36px; height:36px; border-radius:10px; display:grid; place-items:center; flex:none;
-  background:linear-gradient(140deg, #3B82F6, #1D4ED8); color:#FFFFFF;
-  box-shadow:0 8px 18px -8px rgba(37,99,235,.75);
+  width:48px; height:36px; display:grid; place-items:center; flex:none;
 }
-.brand-mark svg{width:24px; height:24px; fill:currentColor;}
+.brand-mark img{display:block; width:100%; height:100%; object-fit:contain;}
 .brand-name{font-family:var(--font-display); font-size:1.3rem; font-weight:700; letter-spacing:-0.035em;}
 
 .nav-links{margin-inline:auto;}
@@ -387,7 +377,7 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 @media (max-width:767.98px){ .nav-cta{display:none;} }
 @media (max-width:359.98px){
   .brand-name{font-size:1.15rem;}
-  .brand-mark{width:32px; height:32px;}
+  .brand-mark{width:43px; height:32px;}
   .nav-actions{gap:6px;}
 }
 
@@ -466,7 +456,7 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
      property. Because they are separate, shuffling and dragging never interrupt the float,
      and every change is compositor-only (no layout, no repaint). */
   transform:var(--fan);
-  transition:transform .55s cubic-bezier(.22, 1, .36, 1);
+  transition:transform 2s ease-in-out;
   animation:cardFloat 6s ease-in-out infinite; animation-delay:var(--delay, 0s);
   will-change:transform, translate;
   -webkit-font-smoothing:antialiased;
@@ -509,17 +499,16 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 [data-screen="xs"] .deck-icon{width:40px; height:40px; border-radius:12px;}
 
 [data-input="mouse"] .deck-card:hover::after{opacity:.5;}
+.deck-card.is-lifting{transition:transform .55s cubic-bezier(.22, 1, .36, 1);}
 /* while dragging: follow the pointer 1:1 (no transform transition) and hold the float where it is */
 .deck-card.is-dragging{cursor:grabbing; transition:none; animation-play-state:paused; z-index:100 !important;}
 .deck-card.is-dragging::after, .deck-card.is-moved::after{opacity:1;}
 .deck-card.is-moved{cursor:pointer;}
 .deck-card:focus-visible{outline:3px solid var(--primary-text); outline-offset:5px;}
 .deck.is-settling .deck-card{transition:none;}
-/* Hold the float (cards stay exactly where they are) while it would cost frames:
-   off screen, during a drag, and while the mouse tilt is moving — measured to halve the style work. */
+/* Hold the float while the deck is off screen or a card is being dragged. */
 .deck.is-idle .deck-card,
-.deck[data-dragging="true"] .deck-card,
-.deck.is-tilting .deck-card{animation-play-state:paused;}
+.deck[data-dragging="true"] .deck-card{animation-play-state:paused;}
 @media (prefers-reduced-motion: reduce){ .deck-card{animation:none;} }
 
 /* ---------- Students & Colleges (stacked) ---------- */
@@ -738,6 +727,11 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 }
 .event-icon{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--tone-soft); color:var(--tone);}
 .event-icon svg{width:24px; height:24px;}
+@media (max-width:479.98px){
+  .event-grid{grid-template-columns:1fr;}
+  .event{flex-direction:row; align-items:center;}
+  .event-icon{flex:none;}
+}
 [data-input="mouse"] .event:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--border-strong);}
 
 /* ---------- Final CTA ---------- */
@@ -818,13 +812,36 @@ body{padding-top:calc(var(--nav-h) + env(safe-area-inset-top));}
 
 /* ---------- 404 page ---------- */
 .notfound-body{padding-top:0;}
-.notfound{
-  min-height:100vh; min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:16px;
-  padding:24px var(--gutter); text-align:center;
+.notfound-header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  min-height:calc(var(--nav-h) + env(safe-area-inset-top)); padding-top:env(safe-area-inset-top);
+  border-bottom:1px solid var(--border);
 }
-.notfound h1{font-size:clamp(2rem, 1.4rem + 2.5vw, 3rem);}
-.notfound p{margin:0; color:var(--text-muted);}
-.notfound .eyebrow{margin-bottom:0;}
+.notfound-header-note{color:var(--text-muted); font-size:.875rem; font-weight:600;}
+.notfound{
+  min-height:calc(100vh - var(--nav-h) - env(safe-area-inset-top));
+  min-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top));
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:clamp(24px, 4vw, 56px); padding-block:40px 72px;
+}
+.notfound-orbit{display:block; width:min(100%, 860px); height:auto; flex:none; overflow:visible;}
+.notfound-digit{fill:var(--text); font-family:var(--font-display); font-size:270px; font-weight:700; letter-spacing:-.06em;}
+.notfound-zero{fill:none; stroke:var(--primary-text); stroke-width:34;}
+.notfound-orbit-guide{fill:none; stroke:var(--border-strong); stroke-width:1.5;}
+.notfound-orbit-front{fill:none; stroke:var(--primary-text); stroke-width:3; stroke-linecap:round;}
+.notfound-orbit-arrow{fill:none; stroke:var(--accent-text); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;}
+.notfound-copy{
+  width:100%; max-width:880px; display:flex; align-items:center; justify-content:space-between;
+  gap:32px; padding-top:32px; border-top:1px solid var(--border);
+}
+.notfound h1{font-size:clamp(2rem, 1.5rem + 1.8vw, 3.25rem); line-height:1.1; letter-spacing:-.04em;}
+.notfound-copy p{max-width:46ch; margin-top:16px; color:var(--text-muted); font-size:1rem;}
+.notfound-copy .btn{flex:none; box-shadow:none;}
+@media (max-width:767.98px){
+  .notfound{gap:40px; padding-block:48px 64px;}
+  .notfound-copy{flex-direction:column; align-items:flex-start; gap:24px; padding-top:28px;}
+  .notfound-copy .btn{width:100%;}
+}
 
 /* ---------- Legal pages ---------- */
 .legal-page{padding:clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 100px);}

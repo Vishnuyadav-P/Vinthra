@@ -316,15 +316,17 @@
       shuffling = true;
       var from = tapped.slot, n = SLOTS.length;
       // going to the back: out to the left (away from the fan); coming to the front: out to the right
+      tapped.el.classList.add('is-lifting');
       render(tapped, 'translate(' + (from === 0 ? -liftX : liftX) + 'px, -18px) scale(1.04) ' + SLOTS[from].fan);
       setTimeout(function(){
+        tapped.el.classList.remove('is-lifting');
         // rotate the deck so it always keeps its order (01 > 02 > 03 > 04): the front card goes to
         // the back; any other card comes to the front and the cards before it move behind, in order
         var k = from === 0 ? 1 : from;
         cards.forEach(function(c){ c.slot = (c.slot - k + n) % n; });
         cards.forEach(function(c){ if(!c.moved) render(c); });
         shuffling = false; // the next tap can start now: CSS transitions retarget mid-glide
-      }, reduced ? 0 : 200);
+      }, reduced ? 0 : 550);
     }
 
     // drag: pointer writes are batched to one per frame
@@ -431,14 +433,10 @@
         deck.style.transform = (tiltX || tiltY) ? 'rotateY(' + tiltX.toFixed(2) + 'deg) rotateX(' + tiltY.toFixed(2) + 'deg)' : '';
         var settled = tiltX === aimX && tiltY === aimY;
         tiltFrame = settled ? 0 : requestAnimationFrame(stepTilt);
-        if(settled) deck.classList.remove('is-tilting'); // float resumes once the tilt settles
       };
       var aimTilt = function(x, y){
         aimX = x; aimY = y;
-        if(!tiltFrame){
-          deck.classList.add('is-tilting');
-          tiltFrame = requestAnimationFrame(stepTilt);
-        }
+        if(!tiltFrame) tiltFrame = requestAnimationFrame(stepTilt);
       };
       hero.addEventListener('pointermove', function(e){
         if(e.pointerType !== 'mouse' || dragging || !isDesktopNav()) return;

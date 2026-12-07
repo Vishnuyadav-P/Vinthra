@@ -1,0 +1,17 @@
+# Local agent tools and notes
+.agents/
+.codex/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.log
