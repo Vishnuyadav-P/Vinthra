@@ -2,7 +2,8 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduced = !!(motionQuery && motionQuery.matches);
 
   /* =====================================================================
      Screen profile
@@ -48,6 +49,8 @@
   var THEME_KEY = 'vinthra-theme';
   var themeBtn = document.getElementById('theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeTransition;
+  var pendingTheme;
   var userChoseTheme = false;
   try{ userChoseTheme = !!localStorage.getItem(THEME_KEY); }catch(e){}
 
@@ -55,8 +58,7 @@
     theme = theme === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
     if(themeBtn){
-      themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
       themeBtn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     }
     if(themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0A0F1C' : '#F8FAFC');
@@ -66,9 +68,57 @@
     }
   }
   applyTheme(root.getAttribute('data-theme'), false); // boot.js always sets it before this runs
+
   if(themeBtn){
     themeBtn.addEventListener('click', function(){
-      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      var theme = (pendingTheme || root.getAttribute('data-theme')) === 'dark' ? 'light' : 'dark';
+      var animate = !(motionQuery && motionQuery.matches);
+      userChoseTheme = true;
+
+      if(themeTransition){
+        themeTransition.skipTransition();
+        themeTransition = pendingTheme = null;
+        root.classList.remove('theme-reveal');
+        applyTheme(theme, true);
+        return;
+      }
+      if(!animate || !document.startViewTransition){
+        applyTheme(theme, true);
+        return;
+      }
+
+      var rect = themeBtn.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--theme-radius', Math.ceil(radius) + 'px');
+      root.classList.add('theme-reveal');
+      pendingTheme = theme;
+
+      var transition = document.startViewTransition(function(){
+        if(themeTransition !== transition) return;
+        pendingTheme = null;
+        applyTheme(theme, true);
+      });
+      themeTransition = transition;
+      transition.ready.catch(function(){ /* A second click may skip the reveal. */ });
+      function clearReveal(){
+        if(themeTransition !== transition) return;
+        themeTransition = pendingTheme = null;
+        root.classList.remove('theme-reveal');
+      }
+      transition.finished.then(clearReveal, clearReveal);
+    });
+
+    // During a document snapshot, the browser can send pointer clicks to <html>.
+    // The switch stays in place, so a second click in its bounds can still reverse it.
+    root.addEventListener('click', function(e){
+      if(!themeTransition || e.target !== root || e.detail === 0) return;
+      var rect = themeBtn.getBoundingClientRect();
+      if(e.clientX < rect.left || e.clientX >= rect.right || e.clientY < rect.top || e.clientY >= rect.bottom) return;
+      themeBtn.focus({ preventScroll:true });
+      themeBtn.click();
     });
   }
   // follow the device's light/dark setting until the visitor picks one themselves
